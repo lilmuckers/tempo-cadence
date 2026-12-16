@@ -4,8 +4,9 @@ A native to-do app for macOS (menu bar) and, later, iPhone. Tempo turns Cadence'
 and Cadence Reprise's meeting actions into one prioritised list, and works fully on its own.
 AI tools reach it through `tempo-mcp`.
 
-> Status: base framework. Data model, SQLite store, priority scoring, Quick Add parsing,
-> recurrence, MCP server and a first menu bar / main window are in; see
+> Status: milestone 1 in progress. Data model, SQLite store, priority scoring, Quick Add (global
+> ⌃⌥Space), Start the day, recurrence, MCP server with bundled helper, menu bar and main window
+> are in; see
 > [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for what's next.
 
 ## Layout
@@ -31,15 +32,14 @@ For signing, copy `App/Config/Local.xcconfig.example` to `App/Config/Local.xccon
 
 ## Using it from an AI assistant
 
-Build the helper and point your MCP client at it:
-
-```bash
-swift build -c release --product tempo-mcp
-```
+The Mac app carries the helper at `CadenceTempo.app/Contents/MacOS/tempo-mcp`
+(Settings → AI assistants shows the path, with a Copy button). Point your MCP client at it:
 
 ```json
-{ "mcpServers": { "tempo": { "command": "/path/to/tempo-cadence/.build/release/tempo-mcp" } } }
+{ "mcpServers": { "tempo": { "command": "/Applications/CadenceTempo.app/Contents/MacOS/tempo-mcp" } } }
 ```
+
+Without the app built, `swift build -c release --product tempo-mcp` gives the same helper.
 
 The helper relays to Tempo's socket (`~/Library/Application Support/Tempo/mcp.sock`), launching the
 app if needed. `--no-launch` fails instead (for peer apps); `--standalone [--db PATH]` serves

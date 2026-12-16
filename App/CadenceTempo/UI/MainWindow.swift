@@ -69,6 +69,7 @@ struct TaskListView: View {
     var section: MainWindow.Section
     @Binding var selection: UUID?
     @State private var newTask = ""
+    @State private var showStartDay = false
 
     var body: some View {
         let lists = model.lists
@@ -81,7 +82,28 @@ struct TaskListView: View {
                     model.quickAdd(newTask)
                     newTask = ""
                 }
+            if section == .today, !lists.hasStartedToday {
+                HStack {
+                    Label("Today is a proposal until you start the day.", systemImage: "sun.horizon")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Start the day") { showStartDay = true }
+                }
+                .padding(.horizontal, 12)
+                .padding(.bottom, 6)
+            }
             List(selection: $selection) {
+                if section == .today, !lists.addedSinceMorning().isEmpty {
+                    SwiftUI.Section("Added since morning") {
+                        ForEach(lists.addedSinceMorning()) { scored in
+                            HStack {
+                                TaskRow(scored: scored)
+                                Button("Add to today") { model.setOnToday(scored.task, true) }.controlSize(.small)
+                            }
+                            .tag(scored.task.id)
+                        }
+                    }
+                }
                 if section == .incoming, !model.suggestions.isEmpty {
                     SwiftUI.Section("Suggestions") {
                         ForEach(model.suggestions) { SuggestionRow(suggestion: $0) }
@@ -105,6 +127,9 @@ struct TaskListView: View {
                     .tag(scored.task.id)
                     .contextMenu {
                         Button(scored.task.pinned ? "Unpin" : "Pin") { model.update(scored.task, TaskChange(pinned: !scored.task.pinned)) }
+                        if section == .today, lists.hasStartedToday {
+                            Button("Not today") { model.setOnToday(scored.task, false) }
+                        }
                         Button("Delete", role: .destructive) { model.drop(scored.task) }
                     }
                 }
@@ -116,6 +141,10 @@ struct TaskListView: View {
             }
         }
         .navigationTitle(title)
+        .sheet(isPresented: $showStartDay) {
+            StartDayView(onDone: { showStartDay = false })
+                .frame(minHeight: 360)
+        }
     }
 
     private func items(_ lists: TaskLists) -> [ScoredTask] {

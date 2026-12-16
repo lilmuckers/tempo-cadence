@@ -3,7 +3,7 @@ import SwiftUI
 import TempoCore
 
 /// The menu bar popover: New task, Today with progress, today's open tasks (up to 7),
-/// Incoming, Done today, Open Tempo.
+/// Incoming, Done today, Open Tempo, Quick Add.
 struct MenuBarView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
@@ -16,6 +16,8 @@ struct MenuBarView: View {
         let open = today.filter(\.task.isOpen)
         let done = lists.doneToday()
         let incoming = lists.list(.incoming)
+        let progress = lists.todayProgress
+        let added = lists.addedSinceMorning()
 
         VStack(alignment: .leading, spacing: 10) {
             TextField("New task", text: $newTask)
@@ -28,14 +30,27 @@ struct MenuBarView: View {
             HStack {
                 Text("Today").font(.headline)
                 Spacer()
-                Text("\(done.count) of \(open.count + done.count) done").font(.caption).foregroundStyle(.secondary)
+                if lists.hasStartedToday {
+                    Text("\(progress.done) of \(progress.total) done").font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Button("Start the day") { MacServices.shared.showStartDay() }
+                        .controlSize(.small)
+                }
             }
-            ProgressView(value: Double(done.count), total: Double(max(1, open.count + done.count)))
+            ProgressView(value: Double(progress.done), total: Double(max(1, progress.total)))
 
             if open.isEmpty {
                 Text("Nothing left for today.").foregroundStyle(.secondary).padding(.vertical, 4)
             } else {
                 ForEach(open.prefix(7)) { TaskRow(scored: $0) }
+                if open.count > 7 {
+                    Button("\(open.count - 7) more…") { openMain() }.buttonStyle(.link).font(.caption)
+                }
+            }
+            if !added.isEmpty {
+                Text("\(added.count) added since morning")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .help(added.map(\.task.title).joined(separator: "\n"))
             }
 
             if !incoming.isEmpty {
@@ -64,7 +79,11 @@ struct MenuBarView: View {
             Divider()
             HStack {
                 Button("Open Tempo") { openMain() }.keyboardShortcut("o")
+                Button("Quick Add") { MacServices.shared.showQuickAdd() }
+                    .help(Preferences.shared.quickAddHotKey.map { "Anywhere: \($0.display)" } ?? "")
                 Spacer()
+                SettingsLink { Image(systemName: "gearshape") }
+                    .keyboardShortcut(",")
                 Button("Quit") { NSApplication.shared.terminate(nil) }.keyboardShortcut("q")
             }
         }

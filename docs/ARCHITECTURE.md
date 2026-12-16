@@ -30,8 +30,13 @@ and what is deliberately not built yet.
 - **tempo-mcp** — the helper assistants launch. Relay by default; `--no-launch` for peers;
   `--standalone` for development.
 - **App** — `AppModel` (observable snapshot of the store, reloaded on change and every minute)
-  and SwiftUI views. macOS: `MenuBarExtra` + main window, runs the MCP socket server. iOS: the
-  main window only, no MCP (nothing local to talk to).
+  and SwiftUI views. macOS: `MenuBarExtra` + main window + Settings, runs the MCP socket server;
+  `MacServices` owns the global Quick Add hotkey (Carbon `RegisterEventHotKey`, no Accessibility
+  permission; default ⌃⌥Space), the Quick Add panel, and the Start the day window. iOS: the main
+  window only, no MCP (nothing local to talk to).
+- **Xcode project** — two targets: `CadenceTempo` (macOS + iOS) and `tempo-mcp` (macOS tool,
+  built from `Sources/tempo-mcp`). The app embeds the helper at `Contents/MacOS/tempo-mcp`; the
+  dependency and copy are filtered to macOS (`platformFilters = (macos, )`).
 
 ## Decisions
 
@@ -44,12 +49,16 @@ and what is deliberately not built yet.
   `tempo.next` in meta link them); un-ticking drops that occurrence if it's still open.
 - **`tempo.*` meta is internal** and never accepted from or shown to MCP clients.
 - **Quick Add numeric dates** follow the locale's day/month order (`12/1` = 12 January in en_GB).
+- **Today**: until Start the day, Today is the proposal (due today or overdue, urgent, pinned).
+  Starting records the day in the store's `settings` table, so an emptied list stays empty.
+  Afterwards, newly eligible tasks show as "added since morning" and don't count towards the
+  menu bar number. The proposal opens once a day on the first screen unlock (or launch);
+  Settings can turn that off. (Open question in the plan: unlock vs a fixed time.)
 
 ## Not built yet (by milestone)
 
-1. Standalone: global Quick Add hotkey (⌃⌥Space), Snare artwork and tick animations, Today
-   "Start the day" flow UI, area editing, notifications, Settings, bundling `tempo-mcp` into the
-   app (`Contents/MacOS/tempo-mcp`) via a build phase, app icon.
+1. Standalone: Snare artwork, tick animations and drumroll, area editing, notifications
+   (explicit due times, end-of-day nudge), Undo after ticking, launch at login, app icon.
 2. Ledger: `FiftyPIFSKit` ledger, `sync_pull` / `sync_push` / `resolve_link` tools (needs the
    integration doc).
 3. Cadence in: candidates via `cadence-mcp`, area rules, linked meetings feeding the scorer

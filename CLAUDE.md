@@ -29,7 +29,10 @@ xcodebuild -project App/CadenceTempo.xcodeproj -scheme CadenceTempo -destination
 
 - `Sources/FiftyPIFSKit` is shared with Cadence and Reprise and will be extracted: no Tempo imports.
 - Domain logic goes in `TempoCore` (testable with `swift test`), not in the app target.
-- The Xcode project uses a synchronized folder (`App/CadenceTempo`): new files there are picked up
-  without editing `project.pbxproj`.
+- The Xcode project uses synchronized folders (`App/CadenceTempo`, `Sources/tempo-mcp`): new files
+  there are picked up without editing `project.pbxproj`. Mac-only app code goes in
+  `App/CadenceTempo/Mac/` wrapped in `#if os(macOS)`.
+- The `tempo-mcp` Xcode target is embedded in the Mac app only; keep its dependency and copy
+  phase filtered with `platformFilters = (macos, )`.
 - Sibling repos: Cadence `../calednar-moniter` (lilmuckers/calendar-cadence), Reprise
   `../transcribe-annotate-digest/cadence-reprise` (lilmuckers/reprise-cadence).

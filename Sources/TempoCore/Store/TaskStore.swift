@@ -186,15 +186,52 @@ public actor TaskStore {
         return task
     }
 
-    /// Commits tasks to a day's Today list (and takes others off it).
-    public func setToday(_ ids: Set<UUID>, day: DayDate) throws {
+    /// Start the day: commits tasks to the day's Today list (taking others off it) and records that
+    /// the day has started, so an empty list stays empty instead of falling back to the proposal.
+    public func startDay(_ ids: Set<UUID>, day: DayDate) throws {
         try db.transaction {
             try db.execute("UPDATE tasks SET today = NULL WHERE today = ?", [.text(day.stringValue)])
             for id in ids {
                 try db.execute("UPDATE tasks SET today = ? WHERE id = ?", [.text(day.stringValue), .text(id.uuidString)])
             }
+            try setSettingLocked(Self.dayStartedKey, day.stringValue)
         }
         changed()
+    }
+
+    /// Adds a task to (or takes it off) the Today list of a day that has started.
+    public func setOnToday(_ id: UUID, _ on: Bool, day: DayDate) throws {
+        guard try task(id) != nil else { throw StoreError.notFound(id) }
+        try db.execute("UPDATE tasks SET today = ? WHERE id = ?", [on ? .text(day.stringValue) : .null, .text(id.uuidString)])
+        changed()
+    }
+
+    /// The last day the user pressed Start the day.
+    public func dayStarted() throws -> DayDate? {
+        try setting(Self.dayStartedKey).flatMap { DayDate(string: $0) }
+    }
+
+    static let dayStartedKey = "today.started"
+
+    // MARK: Settings
+
+    /// A small key-value store for app state that belongs with the data (not per-device prefs).
+    public func setting(_ key: String) throws -> String? {
+        try db.query("SELECT value FROM settings WHERE key = ?", [.text(key)]).first?["value"]?.string
+    }
+
+    public func setSetting(_ key: String, _ value: String?) throws {
+        try setSettingLocked(key, value)
+        changed()
+    }
+
+    private func setSettingLocked(_ key: String, _ value: String?) throws {
+        if let value {
+            try db.execute("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                           [.text(key), .text(value)])
+        } else {
+            try db.execute("DELETE FROM settings WHERE key = ?", [.text(key)])
+        }
     }
 
     /// Adds or refreshes a task imported from another app, matched by source and source ref.
@@ -407,6 +444,10 @@ public actor TaskStore {
                     """)
             }
             db.userVersion = 1
+        }
+        if db.userVersion < 2 {
+            try db.execute("CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+            db.userVersion = 2
         }
     }
 }

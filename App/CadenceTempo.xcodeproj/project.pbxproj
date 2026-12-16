@@ -7,17 +7,53 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7E0000000000000000000B11 /* TempoMCP in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D11 /* TempoMCP */; };
+		7E0000000000000000000B12 /* TempoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D12 /* TempoCore */; };
+		7E0000000000000000000B13 /* FiftyPIFSKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D13 /* FiftyPIFSKit */; };
+		7E0000000000000000000B14 /* tempo-mcp in Embed Helper */ = {isa = PBXBuildFile; fileRef = 7E0000000000000000000F03 /* tempo-mcp */; platformFilters = (macos, ); settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		7E0000000000000000000B01 /* TempoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D01 /* TempoCore */; };
 		7E0000000000000000000B02 /* TempoMCP in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D02 /* TempoMCP */; };
 		7E0000000000000000000B03 /* FiftyPIFSKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D03 /* FiftyPIFSKit */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		7E0000000000000000000X02 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 7E0000000000000000000R01 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7E0000000000000000000T02;
+			remoteInfo = "tempo-mcp";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7E0000000000000000000P04 /* Embed Helper */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				7E0000000000000000000B14 /* tempo-mcp in Embed Helper */,
+			);
+			name = "Embed Helper";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		7E0000000000000000000F03 /* tempo-mcp */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "tempo-mcp"; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E0000000000000000000F04 /* tempo-mcp.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "tempo-mcp.xcconfig"; sourceTree = "<group>"; };
 		7E0000000000000000000F01 /* CadenceTempo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CadenceTempo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7E0000000000000000000F02 /* CadenceTempo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = CadenceTempo.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		7E0000000000000000000S02 /* tempo-mcp */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = "tempo-mcp";
+			path = "../Sources/tempo-mcp";
+			sourceTree = "<group>";
+		};
 		7E0000000000000000000S01 /* CadenceTempo */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CadenceTempo;
@@ -26,6 +62,16 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		7E0000000000000000000P12 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E0000000000000000000B11 /* TempoMCP in Frameworks */,
+				7E0000000000000000000B12 /* TempoCore in Frameworks */,
+				7E0000000000000000000B13 /* FiftyPIFSKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7E0000000000000000000P02 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -43,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				7E0000000000000000000S01 /* CadenceTempo */,
+				7E0000000000000000000S02 /* tempo-mcp */,
 				7E0000000000000000000G03 /* Config */,
 				7E0000000000000000000G02 /* Products */,
 			);
@@ -52,6 +99,7 @@
 			isa = PBXGroup;
 			children = (
 				7E0000000000000000000F01 /* CadenceTempo.app */,
+				7E0000000000000000000F03 /* tempo-mcp */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -60,6 +108,7 @@
 			isa = PBXGroup;
 			children = (
 				7E0000000000000000000F02 /* CadenceTempo.xcconfig */,
+				7E0000000000000000000F04 /* tempo-mcp.xcconfig */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -74,10 +123,12 @@
 				7E0000000000000000000P01 /* Sources */,
 				7E0000000000000000000P02 /* Frameworks */,
 				7E0000000000000000000P03 /* Resources */,
+				7E0000000000000000000P04 /* Embed Helper */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				7E0000000000000000000X01 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				7E0000000000000000000S01 /* CadenceTempo */,
@@ -92,6 +143,30 @@
 			productReference = 7E0000000000000000000F01 /* CadenceTempo.app */;
 			productType = "com.apple.product-type.application";
 		};
+		7E0000000000000000000T02 /* tempo-mcp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E0000000000000000000L03 /* Build configuration list for PBXNativeTarget "tempo-mcp" */;
+			buildPhases = (
+				7E0000000000000000000P11 /* Sources */,
+				7E0000000000000000000P12 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7E0000000000000000000S02 /* tempo-mcp */,
+			);
+			name = "tempo-mcp";
+			packageProductDependencies = (
+				7E0000000000000000000D11 /* TempoMCP */,
+				7E0000000000000000000D12 /* TempoCore */,
+				7E0000000000000000000D13 /* FiftyPIFSKit */,
+			);
+			productName = "tempo-mcp";
+			productReference = 7E0000000000000000000F03 /* tempo-mcp */;
+			productType = "com.apple.product-type.tool";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -103,6 +178,9 @@
 				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					7E0000000000000000000T01 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					7E0000000000000000000T02 = {
 						CreatedOnToolsVersion = 27.0;
 					};
 				};
@@ -125,6 +203,7 @@
 			projectRoot = "";
 			targets = (
 				7E0000000000000000000T01 /* CadenceTempo */,
+				7E0000000000000000000T02 /* tempo-mcp */,
 			);
 		};
 /* End PBXProject section */
@@ -140,6 +219,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7E0000000000000000000P11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7E0000000000000000000P01 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -149,7 +235,30 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		7E0000000000000000000X01 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilters = (macos, );
+			target = 7E0000000000000000000T02 /* tempo-mcp */;
+			targetProxy = 7E0000000000000000000X02 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		7E0000000000000000000C05 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E0000000000000000000F04 /* tempo-mcp.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		7E0000000000000000000C06 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E0000000000000000000F04 /* tempo-mcp.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
 		7E0000000000000000000C01 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -204,6 +313,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		7E0000000000000000000L03 /* Build configuration list for PBXNativeTarget "tempo-mcp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E0000000000000000000C05 /* Debug */,
+				7E0000000000000000000C06 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7E0000000000000000000L01 /* Build configuration list for PBXProject "CadenceTempo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -232,6 +350,18 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		7E0000000000000000000D11 /* TempoMCP */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TempoMCP;
+		};
+		7E0000000000000000000D12 /* TempoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TempoCore;
+		};
+		7E0000000000000000000D13 /* FiftyPIFSKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FiftyPIFSKit;
+		};
 		7E0000000000000000000D01 /* TempoCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = TempoCore;

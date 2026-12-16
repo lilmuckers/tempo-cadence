@@ -3,7 +3,16 @@ import TempoCore
 
 @main
 struct CadenceTempoApp: App {
-    @State private var model = AppModel.live()
+    @State private var model: AppModel
+
+    init() {
+        let model = AppModel.live()
+        _model = State(initialValue: model)
+        #if os(macOS)
+        // After launch finishes, so the app's event target and windows exist.
+        DispatchQueue.main.async { MacServices.shared.start(model: model) }
+        #endif
+    }
 
     var body: some Scene {
         #if os(macOS)
@@ -22,6 +31,11 @@ struct CadenceTempoApp: App {
         }
         .defaultSize(width: 980, height: 620)
         .keyboardShortcut("o", modifiers: .command)
+
+        Settings {
+            SettingsView()
+                .environment(model)
+        }
         #else
         WindowGroup {
             MainWindow()

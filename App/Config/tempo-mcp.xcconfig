@@ -1,0 +1,14 @@
+// tempo-mcp: the stdio MCP helper, embedded in the Mac app at Contents/MacOS/tempo-mcp.
+// Built from ../Sources/tempo-mcp (the same source as the `swift build` product).
+
+PRODUCT_NAME = tempo-mcp
+PRODUCT_BUNDLE_IDENTIFIER = com.fiftypifs.tempo.mcp
+SDKROOT = macosx
+SUPPORTED_PLATFORMS = macosx
+MACOSX_DEPLOYMENT_TARGET = 15.0
+SWIFT_VERSION = 6.0
+SKIP_INSTALL = YES
+ENABLE_HARDENED_RUNTIME = YES
+CODE_SIGN_STYLE = Automatic
+
+#include? "Local.xcconfig"

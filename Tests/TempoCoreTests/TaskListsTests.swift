@@ -21,11 +21,37 @@ struct TaskListsTests {
         #expect(l.list(.upcoming).map(\.task.title) == ["overdue", "due today", "urgent", "later"])
     }
 
-    @Test func committedTodayWins() {
+    @Test func committedTodayWinsOnceStarted() {
         var a = TempoTask(title: "a", created: Fixture.now)
         a.today = Fixture.today
         let b = TempoTask(title: "b", due: .day(Fixture.today), created: Fixture.now)
-        #expect(lists([a, b]).today().map(\.task.title) == ["a"])
+        var l = lists([a, b])
+        #expect(l.today().map(\.task.title) == ["b"])          // not started: the proposal
+        l.dayStarted = Fixture.today
+        #expect(l.today().map(\.task.title) == ["a"])
+        #expect(l.addedSinceMorning().map(\.task.title) == ["b"])
+        #expect(l.todayProgress.total == 1)
+        l.dayStarted = Fixture.day(-1)                           // yesterday's start doesn't count
+        #expect(!l.hasStartedToday)
+    }
+
+    @Test func startedEmptyDayStaysEmptyAndCalm() {
+        let overdue = TempoTask(title: "overdue", due: .day(Fixture.day(-1)), created: Fixture.now)
+        var l = lists([overdue])
+        l.dayStarted = Fixture.today
+        #expect(l.today().isEmpty)
+        #expect(l.urgentCount == 0)
+        #expect(l.addedSinceMorning().count == 1)
+    }
+
+    @Test func progressCountsCommittedDone() {
+        var a = TempoTask(title: "a", status: .done, created: Fixture.now, completed: Fixture.now)
+        a.today = Fixture.today
+        var b = TempoTask(title: "b", created: Fixture.now)
+        b.today = Fixture.today
+        var l = lists([a, b])
+        l.dayStarted = Fixture.today
+        #expect(l.todayProgress == (1, 2))
     }
 
     @Test func moods() {

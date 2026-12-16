@@ -13,6 +13,7 @@ final class AppModel {
     private(set) var tasks: [TempoTask] = []
     private(set) var areas: [Area] = []
     private(set) var suggestions: [Suggestion] = []
+    private(set) var dayStarted: DayDate?
     private(set) var now = Date()
     private(set) var lastError: String?
 
@@ -52,7 +53,7 @@ final class AppModel {
 
     // MARK: Lists
 
-    var lists: TaskLists { TaskLists(tasks: tasks, now: now) }
+    var lists: TaskLists { TaskLists(tasks: tasks, now: now, dayStarted: dayStarted) }
 
     func area(_ id: UUID?) -> Area? { id.flatMap { id in areas.first { $0.id == id } } }
 
@@ -64,6 +65,8 @@ final class AppModel {
     func quickAdd(_ text: String) {
         let parsed = QuickAddParser().parse(text, now: Date())
         guard !parsed.title.isEmpty else { return }
+        // Make sure a quick add is visible at once, whatever the clock tick says.
+        now = Date()
         run {
             var areaID: UUID?
             if let name = parsed.areaName {
@@ -91,7 +94,12 @@ final class AppModel {
 
     /// Start the day: commit the chosen tasks to today's list.
     func startDay(with ids: Set<UUID>) {
-        run { try await self.store.setToday(ids, day: DayDate(Date())) }
+        run { try await self.store.startDay(ids, day: DayDate(Date())) }
+    }
+
+    /// Put a task on (or take it off) today's committed list.
+    func setOnToday(_ task: TempoTask, _ on: Bool) {
+        run { try await self.store.setOnToday(task.id, on, day: DayDate(Date())) }
     }
 
     func clearError() { lastError = nil }
@@ -100,10 +108,11 @@ final class AppModel {
 
     private func reload() async {
         do {
-            let (t, a, s) = (try await store.tasks(), try await store.areas(), try await store.suggestions())
+            let (t, a, s, d) = (try await store.tasks(), try await store.areas(), try await store.suggestions(), try await store.dayStarted())
             tasks = t
             areas = a
             suggestions = s
+            dayStarted = d
             now = Date()
         } catch {
             lastError = error.localizedDescription
