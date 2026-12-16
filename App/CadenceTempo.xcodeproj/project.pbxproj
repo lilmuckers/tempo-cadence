@@ -1,0 +1,250 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		7E0000000000000000000B01 /* TempoCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D01 /* TempoCore */; };
+		7E0000000000000000000B02 /* TempoMCP in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D02 /* TempoMCP */; };
+		7E0000000000000000000B03 /* FiftyPIFSKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7E0000000000000000000D03 /* FiftyPIFSKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		7E0000000000000000000F01 /* CadenceTempo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CadenceTempo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E0000000000000000000F02 /* CadenceTempo.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = CadenceTempo.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		7E0000000000000000000S01 /* CadenceTempo */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CadenceTempo;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7E0000000000000000000P02 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7E0000000000000000000B01 /* TempoCore in Frameworks */,
+				7E0000000000000000000B02 /* TempoMCP in Frameworks */,
+				7E0000000000000000000B03 /* FiftyPIFSKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		7E0000000000000000000G01 = {
+			isa = PBXGroup;
+			children = (
+				7E0000000000000000000S01 /* CadenceTempo */,
+				7E0000000000000000000G03 /* Config */,
+				7E0000000000000000000G02 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7E0000000000000000000G02 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				7E0000000000000000000F01 /* CadenceTempo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7E0000000000000000000G03 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				7E0000000000000000000F02 /* CadenceTempo.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7E0000000000000000000T01 /* CadenceTempo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7E0000000000000000000L02 /* Build configuration list for PBXNativeTarget "CadenceTempo" */;
+			buildPhases = (
+				7E0000000000000000000P01 /* Sources */,
+				7E0000000000000000000P02 /* Frameworks */,
+				7E0000000000000000000P03 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7E0000000000000000000S01 /* CadenceTempo */,
+			);
+			name = CadenceTempo;
+			packageProductDependencies = (
+				7E0000000000000000000D01 /* TempoCore */,
+				7E0000000000000000000D02 /* TempoMCP */,
+				7E0000000000000000000D03 /* FiftyPIFSKit */,
+			);
+			productName = CadenceTempo;
+			productReference = 7E0000000000000000000F01 /* CadenceTempo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7E0000000000000000000R01 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					7E0000000000000000000T01 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 7E0000000000000000000L01 /* Build configuration list for PBXProject "CadenceTempo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 7E0000000000000000000G01;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7E0000000000000000000K01 /* XCLocalSwiftPackageReference ".." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7E0000000000000000000G02 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7E0000000000000000000T01 /* CadenceTempo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7E0000000000000000000P03 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7E0000000000000000000P01 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		7E0000000000000000000C01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7E0000000000000000000C02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		7E0000000000000000000C03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E0000000000000000000F02 /* CadenceTempo.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		7E0000000000000000000C04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7E0000000000000000000F02 /* CadenceTempo.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7E0000000000000000000L01 /* Build configuration list for PBXProject "CadenceTempo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E0000000000000000000C01 /* Debug */,
+				7E0000000000000000000C02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7E0000000000000000000L02 /* Build configuration list for PBXNativeTarget "CadenceTempo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E0000000000000000000C03 /* Debug */,
+				7E0000000000000000000C04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		7E0000000000000000000K01 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7E0000000000000000000D01 /* TempoCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TempoCore;
+		};
+		7E0000000000000000000D02 /* TempoMCP */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TempoMCP;
+		};
+		7E0000000000000000000D03 /* FiftyPIFSKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FiftyPIFSKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7E0000000000000000000R01 /* Project object */;
+}
