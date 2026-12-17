@@ -29,6 +29,37 @@ struct QuickAddParserTests {
         #expect(r.title == "Report")
     }
 
+    func at(_ day: DayDate, _ h: Int, _ m: Int = 0) -> Due {
+        .time(Fixture.calendar.date(bySettingHour: h, minute: m, second: 0, of: day.start(in: Fixture.calendar))!)
+    }
+
+    @Test func timeWithDate() {
+        let r = parse("Call Sam friday 3pm !1 #Clients")
+        #expect(r.title == "Call Sam")
+        #expect(r.due == at(Fixture.day(2), 15))
+        #expect(r.priority == .p1 && r.areaName == "Clients")
+        #expect(parse("Call Sam at 3:30pm tomorrow").due == at(Fixture.day(1), 15, 30))
+        #expect(parse("Call Sam tomorrow at 9 am").due == at(Fixture.day(1), 9))
+        #expect(parse("Call Sam tomorrow at 9 am").title == "Call Sam")
+        #expect(parse("Standup tmr 15:00").due == at(Fixture.day(1), 15))
+        #expect(parse("Lunch tomorrow noon").due == at(Fixture.day(1), 12))
+        #expect(parse("Late call friday 12am").due == at(Fixture.day(2), 0))
+    }
+
+    @Test func timeAloneIsNextOccurrence() {
+        // It's 09:00: 3pm is later today, 8am has passed so it's tomorrow.
+        #expect(parse("Call Sam 3pm").due == at(Fixture.today, 15))
+        #expect(parse("Call Sam 8am").due == at(Fixture.day(1), 8))
+    }
+
+    @Test func notTimes() {
+        #expect(parse("Buy 3 apples").due == nil)
+        #expect(parse("Buy 3 apples").title == "Buy 3 apples")
+        #expect(parse("Room 25:00").due == nil)
+        #expect(parse("Book 13pm").due == nil)
+        #expect(parse("Meet at the cafe").title == "Meet at the cafe")
+    }
+
     @Test func nextWeekIsMondayAfterThisWeek() {
         #expect(parse("Plan Q1 next week").due == .day(DayDate(year: 2026, month: 12, day: 21)))
     }

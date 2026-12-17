@@ -57,6 +57,10 @@ final class AppModel {
 
     func area(_ id: UUID?) -> Area? { id.flatMap { id in areas.first { $0.id == id } } }
 
+    /// Everything waiting for a decision: incoming tasks plus suggested changes. Sidebar and
+    /// menu bar both show this number.
+    var incomingCount: Int { lists.list(.incoming).count + suggestions.count }
+
     func suggestions(for task: UUID) -> [Suggestion] { suggestions.filter { $0.taskID == task } }
 
     // MARK: Actions

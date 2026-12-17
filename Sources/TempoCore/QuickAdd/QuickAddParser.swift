@@ -13,6 +13,8 @@ public struct QuickAddResult: Hashable, Sendable {
 /// Rule-based Quick Add parsing; needs no AI.
 ///
 /// - dates: today, tomorrow, weekday names, 12/1, next week
+/// - times: 3pm, 3:30pm, 3 pm, 15:00, noon (optionally after "at"); a time with no date is today,
+///   or tomorrow if that time has already passed
 /// - priority: `!1` to `!3`
 /// - area: `#name`
 /// - recurrence: "every mon", "every Friday", "every day", "every month"
@@ -46,6 +48,7 @@ public struct QuickAddParser: Sendable {
         }
 
         // Phrases, scanning left to right.
+        var time: (hour: Int, minute: Int)?
         var i = 0
         while i < words.count {
             let w = Self.normalised(words[i])
@@ -61,6 +64,20 @@ public struct QuickAddParser: Sendable {
                     }
                     words.removeSubrange(i...(i + 1))
                     continue
+                }
+            }
+            if time == nil {
+                // "3pm", "15:00", "noon"; or "3 pm" over two words. A preceding "at" goes too.
+                var parsed = Self.timeOfDay(w)
+                var last = i
+                if parsed == nil, let next, next == "am" || next == "pm" {
+                    parsed = Self.timeOfDay(w + next)
+                    last = i + 1
+                }
+                if let parsed {
+                    time = parsed
+                    let from = i > 0 && Self.normalised(words[i - 1]) == "at" ? i - 1 : i
+                    words.removeSubrange(from...last); i = from; continue
                 }
             }
             if result.due == nil {
@@ -90,11 +107,53 @@ public struct QuickAddParser: Sendable {
             i += 1
         }
 
+        if let time {
+            var day: DayDate
+            if case .day(let d) = result.due {
+                day = d
+            } else {
+                day = today
+                if let at = Self.date(day, time, calendar), at <= now { day = today.adding(days: 1, calendar: calendar) }
+            }
+            if let at = Self.date(day, time, calendar) { result.due = .time(at) }
+        }
+
         result.title = words.joined(separator: " ").trimmingCharacters(in: .whitespaces)
         return result
     }
 
     // MARK: Pieces
+
+    private static func date(_ day: DayDate, _ time: (hour: Int, minute: Int), _ calendar: Calendar) -> Date? {
+        calendar.date(bySettingHour: time.hour, minute: time.minute, second: 0, of: day.start(in: calendar))
+    }
+
+    /// "3pm", "3:30pm", "3:30 p.m." (joined), "15:00", "noon". A bare number isn't a time.
+    static func timeOfDay(_ w: String) -> (hour: Int, minute: Int)? {
+        var s = w.lowercased().replacingOccurrences(of: ".", with: "")
+        if s == "noon" || s == "midday" { return (12, 0) }
+        var meridiem: String?
+        for suffix in ["am", "pm", "a", "p"] where s.hasSuffix(suffix) && s.count > suffix.count {
+            meridiem = String(suffix.prefix(1))
+            s.removeLast(suffix.count)
+            break
+        }
+        let parts = s.split(separator: ":", omittingEmptySubsequences: false)
+        guard parts.count <= 2, parts.allSatisfy({ !$0.isEmpty && $0.allSatisfy(\.isASCII) && $0.allSatisfy(\.isNumber) }),
+              let hour = Int(parts[0]), parts[0].count <= 2 else { return nil }
+        var minute = 0
+        if parts.count == 2 {
+            guard parts[1].count == 2, let m = Int(parts[1]), m < 60 else { return nil }
+            minute = m
+        }
+        if let meridiem {
+            guard (1...12).contains(hour) else { return nil }
+            return (meridiem == "p" ? (hour % 12) + 12 : hour % 12, minute)
+        }
+        // 24-hour times need the colon.
+        guard parts.count == 2, (0...23).contains(hour) else { return nil }
+        return (hour, minute)
+    }
 
     private static func normalised(_ word: String) -> String {
         word.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: ",.;:"))

@@ -15,7 +15,7 @@ struct MenuBarView: View {
         let today = lists.today()
         let open = today.filter(\.task.isOpen)
         let done = lists.doneToday()
-        let incoming = lists.list(.incoming)
+        let incoming = model.incomingCount
         let progress = lists.todayProgress
         let added = lists.addedSinceMorning()
 
@@ -53,14 +53,14 @@ struct MenuBarView: View {
                     .help(added.map(\.task.title).joined(separator: "\n"))
             }
 
-            if !incoming.isEmpty {
+            if incoming > 0 {
                 Divider()
                 Button {
                     openMain()
                 } label: {
                     Label("Incoming", systemImage: "tray")
                     Spacer()
-                    Text("\(incoming.count)").monospacedDigit().foregroundStyle(.secondary)
+                    Text("\(incoming)").monospacedDigit().foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
             }
