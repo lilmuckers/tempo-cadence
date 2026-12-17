@@ -25,6 +25,9 @@ swift build --product tempo-mcp              # the stdio helper
 xcodebuild -project App/CadenceTempo.xcodeproj -scheme CadenceTempo -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
 ```
 
+App icons: edit `Design/AppIcon.svg`, then run `scripts/make-icons.sh` and commit the rendered PNGs
+in `AppIcon.appiconset`. The menu bar Snare is drawn in code (`App/CadenceTempo/Mac/SnareIcon.swift`).
+
 ## Layout rules
 
 - `Sources/FiftyPIFSKit` is shared with Cadence and Reprise and will be extracted: no Tempo imports.
