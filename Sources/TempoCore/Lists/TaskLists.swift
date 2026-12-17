@@ -25,14 +25,20 @@ public struct TaskLists: Sendable {
     public var scorer: PriorityScorer
     /// Linked meetings by task id, from Cadence/Reprise (empty until those integrations land).
     public var meetings: [UUID: LinkedMeeting]
+    /// The last day the user pressed Start the day.
+    public var dayStarted: DayDate?
 
     public init(tasks: [TempoTask], now: Date = Date(), scorer: PriorityScorer = PriorityScorer(),
-                meetings: [UUID: LinkedMeeting] = [:]) {
+                meetings: [UUID: LinkedMeeting] = [:], dayStarted: DayDate? = nil) {
         self.tasks = tasks
         self.now = now
         self.scorer = scorer
         self.meetings = meetings
+        self.dayStarted = dayStarted
     }
+
+    /// Whether the user has started today (so Today is their committed list, not the proposal).
+    public var hasStartedToday: Bool { dayStarted == todayDay }
 
     private var calendar: Calendar { scorer.calendar }
     private var todayDay: DayDate { DayDate(now, calendar: calendar) }
@@ -53,10 +59,27 @@ public struct TaskLists: Sendable {
         }
     }
 
-    /// The committed Today list if there is one, otherwise the proposal.
+    /// The open tasks on Today: the committed list once the day has started, otherwise the proposal.
     public func today() -> [ScoredTask] {
-        let committed = onList.filter { $0.today == todayDay }
-        return ordered(committed.isEmpty ? proposedToday().map(\.task) : committed)
+        hasStartedToday ? ordered(onList.filter { $0.today == todayDay }) : proposedToday()
+    }
+
+    /// After Start the day: tasks that would now be proposed but aren't on the committed list
+    /// ("N added since morning"). They don't count towards the menu bar number.
+    public func addedSinceMorning() -> [ScoredTask] {
+        guard hasStartedToday else { return [] }
+        return proposedToday().filter { $0.task.today != todayDay }
+    }
+
+    /// Today's progress: committed tasks done out of committed tasks once started; before that,
+    /// tasks done today out of those plus the proposal.
+    public var todayProgress: (done: Int, total: Int) {
+        if hasStartedToday {
+            let committed = topLevel.filter { $0.today == todayDay }
+            return (committed.filter { $0.status == .done }.count, committed.count)
+        }
+        let done = doneToday().count
+        return (done, done + proposedToday().count)
     }
 
     /// The morning proposal: everything due today (or overdue), plus open tasks above the urgent threshold.

@@ -83,6 +83,24 @@ struct TaskStoreTests {
         #expect(await it.next() != nil)
     }
 
+    @Test func startDayCommitsAndRecords() async throws {
+        let s = try store()
+        let a = try await s.add(TempoTask(title: "a"))
+        let b = try await s.add(TempoTask(title: "b"))
+        #expect(try await s.dayStarted() == nil)
+        try await s.startDay([a.id], day: Fixture.today)
+        #expect(try await s.dayStarted() == Fixture.today)
+        #expect(try await s.task(a.id)?.today == Fixture.today)
+        #expect(try await s.task(b.id)?.today == nil)
+        try await s.setOnToday(b.id, true, day: Fixture.today)
+        try await s.startDay([b.id], day: Fixture.today) // restarting replaces the list
+        #expect(try await s.task(a.id)?.today == nil)
+        try await s.setSetting("x", "1")
+        #expect(try await s.setting("x") == "1")
+        try await s.setSetting("x", nil)
+        #expect(try await s.setting("x") == nil)
+    }
+
     @Test func persistsAcrossReopen() async throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("tempo-\(UUID()).sqlite")
         defer { try? FileManager.default.removeItem(at: url) }

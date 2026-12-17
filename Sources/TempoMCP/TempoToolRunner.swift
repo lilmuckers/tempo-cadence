@@ -27,6 +27,7 @@ struct TempoToolRunner {
         if args.bool("include_done") == true, view != .done { tasks += lists.doneToday() }
         return try .json(encoding: TaskListDTO(
             view: view.rawValue, count: tasks.count, urgentCount: lists.urgentCount,
+            dayStarted: lists.hasStartedToday, addedSinceMorning: view == .today ? lists.addedSinceMorning().count : nil,
             tasks: tasks.map { TaskDTO($0, areas: areas, calendar: calendar) }))
     }
 
@@ -105,7 +106,8 @@ struct TempoToolRunner {
     // MARK: Helpers
 
     private func lists() async throws -> TaskLists {
-        TaskLists(tasks: try await store.tasks(), now: now, scorer: PriorityScorer(calendar: calendar))
+        TaskLists(tasks: try await store.tasks(), now: now, scorer: PriorityScorer(calendar: calendar),
+                  dayStarted: try await store.dayStarted())
     }
 
     private func areaNames() async throws -> [UUID: String] {
@@ -190,11 +192,15 @@ struct TaskListDTO: Encodable {
     var view: String
     var count: Int
     var urgentCount: Int
+    var dayStarted: Bool
+    var addedSinceMorning: Int?
     var tasks: [TaskDTO]
 
     enum CodingKeys: String, CodingKey {
         case view, count, tasks
         case urgentCount = "urgent_count"
+        case dayStarted = "day_started"
+        case addedSinceMorning = "added_since_morning"
     }
 }
 

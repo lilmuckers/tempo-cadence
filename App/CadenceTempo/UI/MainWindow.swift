@@ -39,7 +39,7 @@ struct MainWindow: View {
         let lists = model.lists
         return List(selection: $section) {
             Label("Today", systemImage: "sun.max").badge(lists.today().filter(\.task.isOpen).count).tag(Section.today)
-            Label("Incoming", systemImage: "tray").badge(lists.list(.incoming).count + model.suggestions.count).tag(Section.incoming)
+            Label("Incoming", systemImage: "tray").badge(model.incomingCount).tag(Section.incoming)
             Label("Upcoming", systemImage: "calendar").tag(Section.upcoming)
             Label("Done", systemImage: "checkmark.circle").tag(Section.done)
             if !model.areas.isEmpty {
@@ -69,6 +69,7 @@ struct TaskListView: View {
     var section: MainWindow.Section
     @Binding var selection: UUID?
     @State private var newTask = ""
+    @State private var showStartDay = false
 
     var body: some View {
         let lists = model.lists
@@ -81,41 +82,78 @@ struct TaskListView: View {
                     model.quickAdd(newTask)
                     newTask = ""
                 }
+            if section == .today, !lists.hasStartedToday {
+                HStack {
+                    Label("Today is a proposal until you start the day.", systemImage: "sun.horizon")
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Start the day") { showStartDay = true }
+                }
+                .padding(.horizontal, 12)
+                .padding(.bottom, 6)
+            }
+            let added = section == .today ? lists.addedSinceMorning() : []
             List(selection: $selection) {
                 if section == .incoming, !model.suggestions.isEmpty {
                     SwiftUI.Section("Suggestions") {
                         ForEach(model.suggestions) { SuggestionRow(suggestion: $0) }
                     }
                 }
-                ForEach(tasks) { scored in
-                    VStack(alignment: .leading, spacing: 4) {
-                        TaskRow(scored: scored)
-                        if section == .incoming {
-                            HStack {
-                                Button("Add") { model.accept(scored.task) }
-                                Button("Dismiss", role: .destructive) { model.dismiss(scored.task) }
-                            }
-                            .controlSize(.small)
-                        }
-                        ForEach(scored.subtasks) { sub in
-                            TaskRow(scored: ScoredTask(task: sub, score: lists.scorer.score(sub, now: lists.now)), showsScore: false)
-                                .padding(.leading, 24)
-                        }
+                if added.isEmpty {
+                    ForEach(tasks) { row($0, lists) }
+                } else {
+                    // The committed list first, under its own heading; later arrivals below it.
+                    SwiftUI.Section("Today") {
+                        ForEach(tasks) { row($0, lists) }
                     }
-                    .tag(scored.task.id)
-                    .contextMenu {
-                        Button(scored.task.pinned ? "Unpin" : "Pin") { model.update(scored.task, TaskChange(pinned: !scored.task.pinned)) }
-                        Button("Delete", role: .destructive) { model.drop(scored.task) }
+                    SwiftUI.Section("Added since morning") {
+                        ForEach(added) { scored in
+                            HStack {
+                                TaskRow(scored: scored)
+                                Button("Add to today") { model.setOnToday(scored.task, true) }.controlSize(.small)
+                            }
+                            .tag(scored.task.id)
+                        }
                     }
                 }
             }
             .overlay {
-                if tasks.isEmpty, !(section == .incoming && !model.suggestions.isEmpty) {
+                if tasks.isEmpty, added.isEmpty, !(section == .incoming && !model.suggestions.isEmpty) {
                     ContentUnavailableView(emptyText, systemImage: "checkmark.circle")
                 }
             }
         }
         .navigationTitle(title)
+        .sheet(isPresented: $showStartDay) {
+            StartDayView(onDone: { showStartDay = false })
+                .frame(minHeight: 360)
+        }
+    }
+
+    @ViewBuilder
+    private func row(_ scored: ScoredTask, _ lists: TaskLists) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            TaskRow(scored: scored)
+            if section == .incoming {
+                HStack {
+                    Button("Add") { model.accept(scored.task) }
+                    Button("Dismiss", role: .destructive) { model.dismiss(scored.task) }
+                }
+                .controlSize(.small)
+            }
+            ForEach(scored.subtasks) { sub in
+                TaskRow(scored: ScoredTask(task: sub, score: lists.scorer.score(sub, now: lists.now)), showsScore: false)
+                    .padding(.leading, 24)
+            }
+        }
+        .tag(scored.task.id)
+        .contextMenu {
+            Button(scored.task.pinned ? "Unpin" : "Pin") { model.update(scored.task, TaskChange(pinned: !scored.task.pinned)) }
+            if section == .today, lists.hasStartedToday {
+                Button("Not today") { model.setOnToday(scored.task, false) }
+            }
+            Button("Delete", role: .destructive) { model.drop(scored.task) }
+        }
     }
 
     private func items(_ lists: TaskLists) -> [ScoredTask] {
