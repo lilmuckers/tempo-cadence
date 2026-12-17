@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E9E8C"/>
+      <stop offset="1" stop-color="#0B4450"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.25" r="0.7">
+      <stop offset="0" stop-color="#7EF2D9" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#7EF2D9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5FCFA"/>
+      <stop offset="1" stop-color="#D2ECE5"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E6F3EF"/>
+    </linearGradient>
+    <clipPath id="squircle"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+    <filter id="tile" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#04222A" flood-opacity="0.55"/>
+    </filter>
+    <!-- an eye: a chrome lug ring, white, and a pupil looking up and right -->
+    <g id="eye">
+      <circle r="66" fill="#4E8F8C"/>
+      <circle r="54" fill="#fff"/>
+      <g transform="translate(9 -6)">
+        <circle r="29" fill="#10323A"/>
+        <circle cx="9" cy="-10" r="8.5" fill="#fff"/>
+        <circle cx="-8" cy="9" r="4" fill="#fff" opacity="0.75"/>
+      </g>
+    </g>
+    <g id="stick">
+      <line x1="0" y1="0" x2="0" y2="240" stroke="#E0A458" stroke-width="30" stroke-linecap="round"/>
+      <line x1="-6" y1="20" x2="-6" y2="228" stroke="#F4CB8E" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+      <ellipse cx="0" cy="-8" rx="22" ry="27" fill="#F2C47F"/>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#0B4450" filter="url(#tile)"/>
+  <g clip-path="url(#squircle)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+  </g>
+
+  <!-- Snare -->
+  <g transform="translate(512 448) rotate(-6) scale(1.1)" filter="url(#shadow)">
+
+    <!-- shell -->
+    <path d="M-280 -100 L-280 190 A280 68 0 0 0 280 190 L280 -100 Z" fill="url(#shell)"/>
+    <!-- lugs -->
+    <g fill="#A9D3CA">
+      <rect x="-262" y="-30" width="26" height="96" rx="13"/>
+      <rect x="236" y="-30" width="26" height="96" rx="13"/>
+    </g>
+    <!-- bottom hoop -->
+    <path d="M-292 168 L-292 196 A292 70 0 0 0 292 196 L292 168 A292 70 0 0 1 -292 168 Z" fill="#2B6670"/>
+    <!-- top hoop and head -->
+    <ellipse cx="0" cy="-100" rx="294" ry="78" fill="#2B6670"/>
+    <ellipse cx="0" cy="-106" rx="268" ry="62" fill="url(#head)"/>
+    <ellipse cx="0" cy="-106" rx="268" ry="62" fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="4"/>
+
+    <!-- sticks: forearms, tips down and in, holding an invisible brick -->
+    <use href="#stick" transform="translate(-150 270) rotate(137)"/>
+    <use href="#stick" transform="translate(150 270) rotate(-137)"/>
+
+    <!-- face -->
+    <use href="#eye" x="-100" y="52"/>
+    <use href="#eye" x="100" y="52"/>
+    <ellipse cx="-186" cy="138" rx="32" ry="15" fill="#FF7A9A" opacity="0.45"/>
+    <ellipse cx="186" cy="138" rx="32" ry="15" fill="#FF7A9A" opacity="0.45"/>
+    <path d="M-36 128 Q0 162 36 128" fill="none" stroke="#10323A" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- strainer lever, the snare's one bit of colour -->
+    <circle cx="249" cy="18" r="16" fill="#FFB020"/>
+    <circle cx="244" cy="13" r="5.5" fill="#fff" opacity="0.6"/>
+  </g>
+</svg>
